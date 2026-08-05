@@ -27,7 +27,6 @@ class CairosvgConverter extends AbstractConverter
                 is_bool($value) => "{$prefix}{$option} ".($value ? 'true' : 'false'),
                 is_numeric($value) => "{$prefix}{$option} {$value}",
                 is_string($value) => "{$prefix}{$option} ".escapeshellarg($value),
-                is_scalar($value) => "{$prefix}{$option} ".escapeshellarg($value),
                 default => "{$prefix}{$option}",
             };
         }

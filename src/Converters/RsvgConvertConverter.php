@@ -35,7 +35,6 @@ class RsvgConvertConverter extends AbstractConverter
                 is_bool($value) => "--{$option}=".($value ? 'true' : 'false'),
                 is_numeric($value) => "--{$option}={$value}",
                 is_string($value) => "--{$option}=".escapeshellarg($value),
-                is_scalar($value) => "--{$option}=".escapeshellarg($value),
                 default => "--{$option}",
             };
         }

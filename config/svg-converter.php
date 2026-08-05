@@ -1,5 +1,10 @@
 <?php
 
+use Laratusk\Larasvg\Converters\CairosvgConverter;
+use Laratusk\Larasvg\Converters\InkscapeConverter;
+use Laratusk\Larasvg\Converters\ResvgConverter;
+use Laratusk\Larasvg\Converters\RsvgConvertConverter;
+
 return [
 
     /*
@@ -34,10 +39,10 @@ return [
     */
 
     'drivers' => [
-        'resvg' => \Laratusk\Larasvg\Converters\ResvgConverter::class,
-        'inkscape' => \Laratusk\Larasvg\Converters\InkscapeConverter::class,
-        'rsvg-convert' => \Laratusk\Larasvg\Converters\RsvgConvertConverter::class,
-        'cairosvg' => \Laratusk\Larasvg\Converters\CairosvgConverter::class,
+        'resvg' => ResvgConverter::class,
+        'inkscape' => InkscapeConverter::class,
+        'rsvg-convert' => RsvgConvertConverter::class,
+        'cairosvg' => CairosvgConverter::class,
     ],
 
     /*
