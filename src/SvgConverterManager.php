@@ -2,6 +2,7 @@
 
 namespace Laratusk\Larasvg;
 
+use Illuminate\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Storage;
 use Laratusk\Larasvg\Contracts\HasActionList;
@@ -166,7 +167,7 @@ class SvgConverterManager
     {
         $provider ??= $this->resolveProviderName();
 
-        /** @var \Illuminate\Config\Repository $config */
+        /** @var Repository $config */
         $config = $this->app->make('config');
 
         $binary = $config->get("svg-converter.providers.{$provider}.binary", $provider);
@@ -181,7 +182,7 @@ class SvgConverterManager
     {
         $provider ??= $this->resolveProviderName();
 
-        /** @var \Illuminate\Config\Repository $config */
+        /** @var Repository $config */
         $config = $this->app->make('config');
 
         $timeout = $config->get("svg-converter.providers.{$provider}.timeout", 60);
@@ -194,7 +195,7 @@ class SvgConverterManager
      */
     public function getDefaultDisk(): string
     {
-        /** @var \Illuminate\Config\Repository $config */
+        /** @var Repository $config */
         $config = $this->app->make('config');
 
         $disk = $config->get('svg-converter.default_disk', 'local');
@@ -207,7 +208,7 @@ class SvgConverterManager
      */
     protected function resolveProviderName(): string
     {
-        /** @var \Illuminate\Config\Repository $config */
+        /** @var Repository $config */
         $config = $this->app->make('config');
 
         $default = $config->get('svg-converter.default', 'resvg');
@@ -248,7 +249,7 @@ class SvgConverterManager
 
         // 2. Fall back to the config-registered driver map
         if ($class === null) {
-            /** @var \Illuminate\Config\Repository $config */
+            /** @var Repository $config */
             $config = $this->app->make('config');
 
             $drivers = $config->get('svg-converter.drivers', []);

@@ -233,7 +233,7 @@ foreach ($allProviders as $name => ['class' => $class, 'binary' => $binary]) {
         $cmd = $probe->buildCommand();
         $rssMB = measurePeakRssMB($cmd);
         echo $rssMB !== null ? ' '.formatMb($rssMB)."\n" : " n/a\n";
-    } catch (\Throwable $e) {
+    } catch (Throwable $e) {
         echo " n/a\n";
     }
 

@@ -172,6 +172,14 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # Laravel 10 and 11 are past their security-fix window, so every
+          # remaining release in those ranges carries an unpatched advisory.
+          # Composer 2.10 refuses to install such packages by default, which
+          # makes the older matrix rows unresolvable. Verifying that the package
+          # still works on those versions is the entire point of this job, so
+          # opt out of the block here only. Every other job keeps it enabled and
+          # still audits the current dependency set.
+          composer config --no-plugins policy.advisories.block false
           composer remove --dev larastan/larastan rector/rector --no-interaction --no-update
           composer require "illuminate/contracts:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
           composer install --no-interaction --prefer-dist
